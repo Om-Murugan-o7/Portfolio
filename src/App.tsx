@@ -9,7 +9,7 @@ import { Footer } from './components/Footer';
 
 export const App: React.FC = () => {
   return (
-    <div className="relative bg-black text-white min-h-screen selection:bg-white/20 selection:text-white">
+    <div className="portfolio-theme relative min-h-screen">
       {/* Canvas Layer */}
       <AnimatedBackground />
 

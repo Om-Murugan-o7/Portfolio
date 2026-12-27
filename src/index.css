@@ -2,14 +2,17 @@
 @import "tailwindcss";
 
 :root {
-  --bg-black-base: #000000;
+  --bg-black-base: #080808;
+  --accent: #d41514;
+  --accent-hover: #b51110;
+  --chrome: #cdcbca;
   --bg-dark-card: rgba(10, 10, 10, 0.85);
   --bg-card-hover: rgba(20, 20, 20, 0.95);
 
   --border-color: rgba(255, 255, 255, 0.12);
-  --border-highlight: rgba(255, 255, 255, 0.35);
+  --border-highlight: rgba(212, 21, 20, 0.7);
 
-  --text-primary: #ffffff;
+  --text-primary: #f1efee;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
 
@@ -646,4 +649,47 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .contact-together { grid-template-columns: 1fr; }
   .contact-stats { gap: 8px; }
   .contact-stats .about-panel { padding: 13px 10px; }
+}
+
+/* Obsidian, chrome silver, and laser crimson theme. */
+.portfolio-theme { background: var(--bg-black-base); color: var(--text-primary); }
+::selection { background: #d4151466; color: #fff; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, .projects-track:focus-visible { outline-color: var(--accent); }
+.monochrome-gradient-text, .home-name > span {
+  background-image: linear-gradient(115deg, #f7f6f5 8%, var(--chrome) 45%, #9d9b9a 76%, #dedcdb 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.home-greeting > span, .about-eyebrow > span, .projects-eyebrow > span, .nav-brand > span:first-child { background: var(--accent); }
+.portfolio-nav .home-nav-link[aria-current="page"], .portfolio-nav .mobile-nav-link[aria-current="page"] { text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.home-connect, .contact-submit, .project-download-button { background: var(--accent); border-color: var(--accent); color: #fff; }
+.home-connect:hover, .contact-submit:hover, .project-download-button:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.home-connect { box-shadow: 0 0 22px #d4151418; }
+.home-socials a, .home-socials button { border-color: #cdcbca88; }
+.home-socials a:hover, .home-socials button:hover { border-color: var(--accent); background: #d4151418; }
+.home-bio, .home-role, .about-description, .contact-description, .projects-description, .project-summary { color: var(--chrome); }
+.home-bottom { border-top-color: #cdcbca88; }
+.home-motto > span::after, .about-achievement-grid > div::before, .contact-together > div::before, .contact-opportunities li::before { background: var(--accent); }
+.about-achievement-grid > div::before { box-shadow: 0 0 8px #d4151440; }
+.about-tags > span, .project-tech > span { border-color: #cdcbca66; }
+.about-connect { color: #f1efee; }
+.about-connect > svg { color: var(--accent); }
+.about-connect:hover { text-decoration-color: var(--accent); }
+.about-panel { background: linear-gradient(135deg, var(--chrome), #42403f 45%, #aaa8a7); }
+.about-panel::before { background: #0a0a0af7; }
+.project-showcase-card:hover, .contact-card:hover { background: linear-gradient(135deg, var(--accent), #42403f 55%, var(--chrome)); }
+.project-actions > a:first-child:hover, .project-apk-download + a:hover { border-color: var(--accent); background: #d4151418; }
+.projects-controls button:not(:disabled):hover { border-color: var(--accent); background: #d4151418; }
+.projects-track { scrollbar-color: var(--accent) #121212; }
+.contact-fields input:focus, .contact-fields textarea:focus { border-color: var(--accent); }
+.contact-form-status { color: var(--chrome); }
+.home-signature { border-bottom-color: var(--chrome); filter: none; }
+.home-crimson-orbit { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; pointer-events: none; }
+.home-crimson-orbit path { stroke: #ef3534; stroke-width: 2.5; filter: drop-shadow(0 0 5px #d41514); }
+.home-crimson-orbit circle { fill: var(--accent); }
+.home-visual { background: radial-gradient(ellipse at 64% 48%, #d4151410, transparent 58%); }
+@media (max-width: 767px) {
+  .portfolio-nav { background: #080808f2; }
+  .home-crimson-orbit path { filter: none; }
 }

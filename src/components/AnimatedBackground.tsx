@@ -9,6 +9,7 @@ interface NodeParticle {
   radius: number;
   pulsePhase: number;
   baseAlpha: number;
+  accent: boolean;
 }
 
 export const AnimatedBackground: React.FC = () => {
@@ -62,6 +63,7 @@ export const AnimatedBackground: React.FC = () => {
 
       return {
         x,
+        accent: idx % 9 === 0,
         y: Math.random() * displayH * 6,
         vx: (Math.random() - 0.5) * 0.45,
         vy: (Math.random() - 0.5) * 0.45,
@@ -114,14 +116,14 @@ export const AnimatedBackground: React.FC = () => {
         ctx.clearRect(0, 0, displayW, displayH);
 
         // 100% Pure Black Background Environment
-        ctx.fillStyle = '#000000';
+        ctx.fillStyle = '#080808';
         ctx.fillRect(0, 0, displayW, displayH);
 
         const wrapHeight = displayH * 2.5;
 
         // LAYER 1: Distant Background Layer (Parallax: scrollY * -0.08)
         const l1Y = scrollY * -0.08;
-        ctx.fillStyle = '#a1a1aa';
+        ctx.fillStyle = '#cdcbca';
         distantParticles.forEach((p) => {
           if (!prefersReducedMotion) {
             p.y += p.speedY * speedMultiplier;
@@ -155,8 +157,8 @@ export const AnimatedBackground: React.FC = () => {
             const dist = Math.sqrt(dx * dx + dy * dy);
 
             if (dist < connectDistance) {
-              const lineAlpha = Math.max(0, (1 - dist / connectDistance) * 0.7);
-              ctx.strokeStyle = `rgba(255, 255, 255, ${lineAlpha})`;
+              const lineAlpha = Math.max(0, (1 - dist / connectDistance) * 0.38);
+              ctx.strokeStyle = `rgba(205, 203, 202, ${lineAlpha})`;
               ctx.lineWidth = 1.35;
               ctx.beginPath();
               ctx.moveTo(n1.x, adjY1);
@@ -182,7 +184,7 @@ export const AnimatedBackground: React.FC = () => {
           const alpha = Math.max(0, n.baseAlpha * pulse * 0.95);
 
           // Crisp White Core Point
-          ctx.fillStyle = '#ffffff';
+          ctx.fillStyle = n.accent ? '#d41514' : '#cdcbca';
           ctx.globalAlpha = alpha;
           ctx.beginPath();
           ctx.arc(n.x, adjY, Math.max(1.0, n.radius), 0, Math.PI * 2);
@@ -191,7 +193,7 @@ export const AnimatedBackground: React.FC = () => {
 
         // LAYER 3: Foreground Accent Particles (Parallax: scrollY * -0.55)
         const l3Y = scrollY * -0.55;
-        ctx.fillStyle = '#e4e4e7';
+        ctx.fillStyle = '#cdcbca';
         fgParticles.forEach((fp) => {
           if (!prefersReducedMotion) {
             fp.y += fp.speedY * speedMultiplier;
@@ -206,7 +208,7 @@ export const AnimatedBackground: React.FC = () => {
         });
 
         ctx.globalAlpha = 1.0;
-      } catch (e) {
+      } catch {
         // Safe fallback
       }
 

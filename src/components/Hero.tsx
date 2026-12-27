@@ -85,6 +85,10 @@ export const Hero: React.FC = () => {
         </div>
         <div ref={rightVisualRef} className="home-visual">
           <img src={heroPortrait} alt="Om Murugan, surrounded by an illuminated orbit and AI and machine learning annotations" fetchPriority="high" />
+          <svg className="home-crimson-orbit" viewBox="0 0 1360 1124" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M 507 226 C 337 205 556 544 409 716 C 95 1088 846 914 1127 524 C 1371 184 1117 135 933 304" />
+            <circle cx="507" cy="226" r="5" /><circle cx="1127" cy="524" r="5" />
+          </svg>
           <span className="home-signature" aria-hidden="true"><img src={signatureWhite} alt="" /></span>
         </div>
       </div>

@@ -109,7 +109,7 @@ export const Navbar: React.FC = () => {
         {/* Left: Brand Name */}
         <button
           onClick={() => scrollToSection('home')}
-          className="group flex items-center gap-3 text-left focus:outline-none"
+          className="nav-brand group flex items-center gap-3 text-left focus:outline-none"
           aria-label="Scroll to Home"
         >
           <span className="w-2.5 h-2.5 rounded-full bg-white group-hover:scale-125 transition-transform duration-300 shrink-0" />
