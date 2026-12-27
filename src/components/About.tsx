@@ -140,7 +140,7 @@ export const About: React.FC = () => {
             <p className="about-description">I'm a 3rd year undergraduate passionate about building intelligent solutions through Artificial Intelligence, Machine Learning, and full-stack development. I love turning ideas into real-world applications that create meaningful impact.</p>
             <div className="about-stats">
               <div><strong>3+</strong><span>YEARS OF<br />LEARNING</span></div>
-              <div><strong>5+</strong><span>PROJECTS<br />BUILT</span></div>
+              <div><strong>6+</strong><span>PROJECTS<br />BUILT</span></div>
               <div><strong>2+</strong><span>TECH AREAS<br />EXPLORING</span></div>
             </div>
             <div className="about-focus">

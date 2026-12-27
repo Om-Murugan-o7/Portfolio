@@ -113,7 +113,7 @@ export const Contact: React.FC = () => {
             <h3>OPEN TO OPPORTUNITIES</h3>
             <ul>{['Full-time Roles', 'Internships', 'Collaborations', 'Research & Open Source'].map(item => <li key={item}>{item}</li>)}</ul>
           </div>
-          <div className="contact-stats">{[{number:'3+',label:<>YEARS OF<br />LEARNING</>},{number:'5+',label:<>PROJECTS<br />BUILT</>},{number:'2+',label:<>TECH AREAS<br />EXPLORING</>}].map(item => <div className="about-panel" key={item.number}><strong>{item.number}</strong><span>{item.label}</span></div>)}</div>
+          <div className="contact-stats">{[{number:'3+',label:<>YEARS OF<br />LEARNING</>},{number:'6+',label:<>PROJECTS<br />BUILT</>},{number:'2+',label:<>TECH AREAS<br />EXPLORING</>}].map(item => <div className="about-panel" key={item.number}><strong>{item.number}</strong><span>{item.label}</span></div>)}</div>
         </aside>
       </div>
       <div className="home-bottom contact-bottom">

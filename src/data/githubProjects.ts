@@ -1,5 +1,23 @@
-// Public repository snapshot fetched from GitHub on 2026-10-24; forks excluded.
+// Public GitHub project details; forks excluded. L.A.P added 2026-12-27.
 export const githubProjects = [
+  {
+    "id": 1514008871,
+    "title": "L.A.P",
+    "description": "Learning Adaptive Personality: an English and Tamil voice assistant for Hyprland, with a desktop HUD, local wake detection, and workspace automation.",
+    "techStack": [
+      "Python",
+      "GTK 3",
+      "Hyprland",
+      "Speech Recognition"
+    ],
+    "category": "AI / DESKTOP ASSISTANT",
+    "preview": "lap",
+    "githubUrl": "https://github.com/Om-Murugan-o7/L.A.P",
+    "liveUrl": null,
+    "fork": false,
+    "downloadUrl": null,
+    "downloadInfo": null
+  },
   {
     "id": 1062540083,
     "title": "Smart Community Health Monitoring System",

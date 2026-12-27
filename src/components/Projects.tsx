@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Activity, Eye, ShieldCheck, MessageSquare, Layers, ArrowRight } from 'lucide-react';
 import projectReference from '../assets/project-reference.png';
+import lapLogo from '../assets/lap-logo.png';
 import workflowPreview from '../assets/workflow-preview.png';
 import pockettrackPreview from '../assets/pockettrack-preview.png';
 import { githubProjects } from '../data/githubProjects';
@@ -12,7 +13,13 @@ gsap.registerPlugin(ScrollTrigger);
 
 const referencePositions: Record<string, string> = { health: '6.7%', community: '64.8%', security: '93.9%' };
 
-const ProjectPreview: React.FC<{ kind: string }> = ({ kind }) => kind === 'workflow' ? (
+const ProjectPreview: React.FC<{ kind: string }> = ({ kind }) => kind === 'lap' ? (
+  <div className="project-reference-art project-lap-art">
+    <div className="lap-emblem"><img src={lapLogo} alt="L.A.P luminous blue assistant orb" loading="lazy" width="106" height="97" /></div>
+    <strong>L.A.P</strong><span>Learning Adaptive Personality</span>
+    <small>VOICE · DESKTOP · AUTOMATION</small>
+  </div>
+) : kind === 'workflow' ? (
   <div className="project-reference-art project-workflow-art"><img src={workflowPreview} alt="Work Flow task scheduling dashboard with monochrome orbit outlines" loading="lazy" /></div>
 ) : kind === 'finance' ? (
   <div className="project-reference-art project-workflow-art"><img src={pockettrackPreview} alt="PocketTrack Android app concept with account balances, transactions, and spending reports" loading="lazy" /></div>
